@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Thank you!!!</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/candidates.css">
 </head>
 
 <body>
@@ -22,7 +22,7 @@
         </main>
 
         <p>-------------------------------------------------------</p>
-        <a class="back flex align-center" href="/votes">Show total votes</a>
+        <a class="back flex align-center" href="/stats">Show total votes</a>
 
         <p>-------------------------------------------------------</p>
         <a class="back flex align-center" href="/">back to main</a>
