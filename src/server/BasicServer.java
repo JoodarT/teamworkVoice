@@ -229,18 +229,7 @@ public abstract class BasicServer {
 
         var route = getRoutes().get(makeKey(exchange));
 
-        if (route == null) {
-            for (String key : getRoutes().keySet()) {
-                if (key.startsWith(method + " /book/") && path.startsWith("/book/")) {
-                    route = getRoutes().get(key);
-                    break;
-                }
-                if (key.startsWith(method + " /employee/") && path.startsWith("/employee/")) {
-                    route = getRoutes().get(key);
-                    break;
-                }
-            }
-        }
+
 
         if (route != null) {
             route.handle(exchange);

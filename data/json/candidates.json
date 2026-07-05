@@ -3,42 +3,42 @@
     "id": 1,
     "name": "Markus Sillman",
     "photo": "1.jpeg",
-    "votesCount": 7,
-    "votesPercent": 35.0
+    "votesCount": 10,
+    "votesPercent": 26.31578947368421
   },
   {
     "id": 2,
     "name": "Nikita Culler",
     "photo": "2.jpeg",
-    "votesCount": 3,
-    "votesPercent": 15.0
+    "votesCount": 10,
+    "votesPercent": 23.684210526315788
   },
   {
     "id": 3,
     "name": "Tawanna Melanson",
     "photo": "3.jpeg",
-    "votesCount": 1,
-    "votesPercent": 5.0
+    "votesCount": 2,
+    "votesPercent": 5.263157894736842
   },
   {
     "id": 4,
     "name": "Brunilda Mikels",
     "photo": "4.jpeg",
-    "votesCount": 1,
-    "votesPercent": 0.0
+    "votesCount": 5,
+    "votesPercent": 13.157894736842104
   },
   {
     "id": 5,
     "name": "Hubert Takahashi",
     "photo": "5.jpeg",
-    "votesCount": 2,
-    "votesPercent": 10.0
+    "votesCount": 5,
+    "votesPercent": 12.82051282051282
   },
   {
     "id": 6,
     "name": "Hershel Caffrey",
     "photo": "6.jpeg",
-    "votesCount": 7,
-    "votesPercent": 35.0
+    "votesCount": 8,
+    "votesPercent": 21.052631578947366
   }
 ]
