@@ -8,10 +8,13 @@ import java.util.stream.Collectors;
 
 public class VotingService {
 
+    private final List<Candidate> candidates;
     private static VotingService instance;
     private final String FILE_PATH = "data/json/candidates.json";
 
-    private VotingService() {}
+    private VotingService() {
+        this.candidates = JsonHandler.loadEntries(FILE_PATH, Candidate[].class);
+    }
 
     public static synchronized VotingService getInstance() {
         if (instance == null) {
@@ -21,7 +24,7 @@ public class VotingService {
     }
 
     public List<Candidate> getAllCandidates() {
-        return JsonHandler.loadEntries(FILE_PATH, Candidate[].class);
+        return this.candidates;
     }
 
     public Candidate getCandidateById(String id) {
@@ -32,10 +35,9 @@ public class VotingService {
     }
 
     public boolean incrementVote(String id) {
-        List<Candidate> candidates = getAllCandidates();
         boolean found = false;
 
-        for (Candidate c : candidates) {
+        for (Candidate c : this.candidates) {
             if (String.valueOf(c.getId()).equals(id)) {
                 c.setVotesCount(c.getVotesCount() + 1);
                 found = true;
@@ -44,7 +46,7 @@ public class VotingService {
         }
 
         if (found) {
-            JsonHandler.saveEntries(candidates, FILE_PATH);
+            JsonHandler.saveEntries(this.candidates, FILE_PATH);
         }
         return found;
     }
