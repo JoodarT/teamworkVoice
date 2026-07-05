@@ -1,5 +1,3 @@
-package src;
-
 import server.VotingServer;
 import java.io.IOException;
 
