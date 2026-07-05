@@ -44,12 +44,10 @@ public class VotingServer extends BasicServer {
         boolean success = votingService.incrementVote(candidateId);
 
         if (!success) {
-            try {
-                var data = "404 Not found".getBytes();
-                sendByteData(exchange, ResponseCodes.NOT_FOUND, ContentType.TEXT_PLAIN, data);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+                String errorMessage = "Кандидат не найден!";
+                Map<String, Object> data = new HashMap<>();
+                data.put("errorMessage", errorMessage);
+                renderTemplate(exchange, "templates/error.ftlh", data);
             return;
         }
 
@@ -64,6 +62,14 @@ public class VotingServer extends BasicServer {
         String votedId = getVoteId(exchange);
 
         Candidate votedCandidate = votingService.getCandidateById(votedId);
+
+        if(votedCandidate == null){
+            String errorMessage = "Кандидат не найден!";
+            Map<String, Object> data = new HashMap<>();
+            data.put("errorMessage", errorMessage);
+            renderTemplate(exchange, "templates/error.ftlh", data);
+            return;
+        }
         votedCandidate.setVotesPercent(getPercentageOfVotesOneCandidate(votedCandidate));
 
         Map<String, Object> data = new HashMap<>();
