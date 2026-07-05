@@ -90,5 +90,6 @@ img {
 }
 
 .winner {
-    background-color: crimson;
+    background-color: #fff9c4;
+    border: 2px solid #fbc02d;
 }
