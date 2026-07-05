@@ -110,4 +110,6 @@ public class VotingServer extends BasicServer {
         Map<String, String> parsedCookies = Cookie.parse(rawCookies);
         return parsedCookies.get("voted_for");
     }
+
+
 }
