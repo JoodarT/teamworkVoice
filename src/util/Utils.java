@@ -17,9 +17,11 @@ public class Utils {
                 .map(Utils::decode)
                 .filter(Optional::isPresent)
                 .map(Optional::get);
-        return stream.collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+        return stream.collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue ,(v1, v2)-> v1));
     }
-
+    public static Map<String, String> parseQuery(String query) {
+        return parseUrlEncoded(query, "&");
+    }
     private static Optional<Map.Entry<String, String>> decode(String kv) {
         if(!kv.contains("=")){
             return Optional.empty();

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Who's winning?</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/candidates.css">
 </head>
 
 <body>
@@ -13,7 +13,7 @@
 
         <main class="flex flex-wrap align-center">
             <#list candidates as candidate>
-                <div class="card winner">
+                <div class="card ${ (candidate.id?string == votedCandidateId!) ? then('winner', '') }">
                     <div class="flex flex-col align-center">
                         <img src="/images/${candidate.photo}" alt="${candidate.name}">
                         <p>${candidate.name} has ${candidate.votesPercent}% of all votes</p>

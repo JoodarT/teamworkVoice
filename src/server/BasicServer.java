@@ -137,7 +137,7 @@ public abstract class BasicServer {
         // эти обрабатывают запросы с указанными расширениями
         registerFileHandler(".css", ContentType.TEXT_CSS);
         registerFileHandler(".html", ContentType.TEXT_HTML);
-        registerFileHandler(".jpg", ContentType.IMAGE_JPEG);
+        registerFileHandler(".jpeg", ContentType.IMAGE_JPEG);
         registerFileHandler(".png", ContentType.IMAGE_PNG);
 
     }
@@ -229,18 +229,7 @@ public abstract class BasicServer {
 
         var route = getRoutes().get(makeKey(exchange));
 
-        if (route == null) {
-            for (String key : getRoutes().keySet()) {
-                if (key.startsWith(method + " /book/") && path.startsWith("/book/")) {
-                    route = getRoutes().get(key);
-                    break;
-                }
-                if (key.startsWith(method + " /employee/") && path.startsWith("/employee/")) {
-                    route = getRoutes().get(key);
-                    break;
-                }
-            }
-        }
+
 
         if (route != null) {
             route.handle(exchange);
@@ -262,26 +251,5 @@ public abstract class BasicServer {
     protected void setCookie(HttpExchange exchange, Cookie cookie) {
         exchange.getResponseHeaders().add("Set-Cookie", cookie.toString());
     }
-
-//    protected Employee getAuthenticatedUser(HttpExchange exchange) {
-//        String cookieRaw = getCookies(exchange);
-//        Map<String, String> cookies = Cookie.parse(cookieRaw);
-//
-//        String sessionId = cookies.get("session-id");
-//
-//        return SessionManager.getEmployeeBySession(sessionId);
-//    }
-//
-//    protected boolean checkCookieId (HttpExchange exchange){
-//        Employee user = getAuthenticatedUser(exchange);
-//
-//        if (user == null) {
-//            redirect303(exchange, "/login");
-//            return false;
-//        } else{
-//            return true;
-//        }
-//    }
-
 
 }

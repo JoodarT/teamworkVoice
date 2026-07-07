@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Vote for us!</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="css/candidates.css">
 </head>
 
 <body>
@@ -14,11 +14,11 @@
     <main class="flex flex-wrap align-evenly">
       <#list candidates as candidate>
         <div class="card">
-          <form action="/vote" method="post" class="flex flex-col align-center">
-            <img src="/images/${candidate.photo}" alt="${candidate.name}">
+          <form action="/vote" method="get" class="flex flex-col align-center">
+            <img src="images/${candidate.photo}" alt="${candidate.name}">
             <p>${candidate.name}</p>
 
-            <input name="candidateId" type="hidden" value="${candidate.id}">
+            <input name="id" type="hidden" value="${candidate.id}">
             <button type="submit" class="vote">VOTE</button>
           </form>
         </div>
@@ -27,7 +27,7 @@
 
     <p>-------------------------------------------------------</p>
 
-    <a class="back flex align-center" href="/votes">Show total votes</a>
+    <a class="back flex align-center" href="/stats">Show total votes</a>
   </div>
 </body>
 
